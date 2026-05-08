@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TON STAKE PRO</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: white;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .header {
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            background: linear-gradient(to bottom, #161b22, #0d1117);
+            border-bottom: 1px solid #30363d;
+        }
+        .balance-title {
+            font-size: 14px;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .balance-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #58a6ff;
+            margin-top: 5px;
+        }
+        .mining-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        .fan-box {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 30px;
+        }
+        .fan-img {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 15px #58a6ff);
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .status-box {
+            text-align: center;
+        }
+        .mining-count {
+            font-size: 28px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #3fb950;
+        }
+        .speed-tag {
+            background: #238636;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        .footer-btns {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            box-sizing: border-box;
+        }
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-claim { background-color: #21262d; color: #58a6ff; border: 1px solid #30363d; }
+        .btn-boost { background-color: #238636; color: white; }
+        .btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="balance-title">Main Balance</div>
+        <div class="balance-value">0.00 TON</div>
+    </div>
+
+    <div class="mining-container">
+        <div class="fan-box">
+            <!-- Professional Mining Fan Image -->
+            <img src="https://ibb.co" alt="Fan" class="fan-img">
+        </div>
+        
+        <div class="status-box">
+            <div class="mining-count" id="counter">0.00000000</div>
+            <div class="speed-tag">⚡ 6 GH/s Mining</div>
+            <p style="color: #8b949e; font-size: 12px; margin-top: 10px;">Daily Profit: +5.0%</p>
+        </div>
+    </div>
+
+    <div class="footer-btns">
+        <button class="btn btn-claim" onclick="claim()">CLAIM</button>
+        <button class="btn btn-boost" onclick="boost()">BOOST</button>
+    </div>
+
+    <script>
+        let balance = 0.00000000;
+        // 5% daily rate divided by seconds in a day
+        const increment = (100 * 0.05) / 86400 / 10; 
+
+        function updateCounter() {
+            balance += increment;
+            document.getElementById('counter').innerText = balance.toFixed(8);
+        }
+
+        setInterval(updateCounter, 100);
+
+        function claim() {
+            Telegram.WebApp.showAlert("Success! Your earnings have been moved to your main balance.");
+            balance = 0;
+        }
+
+        function boost() {
+            Telegram.WebApp.showConfirm("Do you want to boost your speed for 1 TON?");
+        }
+
+        // Initialize Telegram WebApp
+        Telegram.WebApp.ready();
+        Telegram.WebApp.expand();
+    </script>
+</body>
+</html>
